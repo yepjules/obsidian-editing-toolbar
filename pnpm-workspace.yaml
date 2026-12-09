@@ -2,3 +2,8 @@ packages:
   - "."
 allowBuilds:
   core-js: false
+  esbuild: false
+overrides:
+  node-fetch: ">=2.6.7"
+  svgo: ">=2.8.1 <3"
+  postcss: ">=8.5.10"
