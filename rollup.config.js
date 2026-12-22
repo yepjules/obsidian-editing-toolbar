@@ -4,7 +4,7 @@ import commonjs from "@rollup/plugin-commonjs";
 import terser from '@rollup/plugin-terser';
 import styles from 'rollup-plugin-styles';
 import { copyFileSync } from 'fs';
-import { dirname } from 'path';
+import { dirname, resolve } from 'path';
 
 const isProd = process.env.BUILD === "production";
 const outputDir = "./Editing-Toolbar-Test-Vault/.obsidian/plugins/editing-toolbar";
@@ -48,10 +48,15 @@ export default {
     terser(),
     styles(),
     {
-      name: 'copy-styles',
+      name: 'copy-build-artifacts',
       writeBundle(output) {
         const outDir = output.dir || (output.file && dirname(output.file));
-        if (outDir) copyFileSync('./styles.css', `${outDir}/styles.css`);
+        if (outDir) {
+          copyFileSync('./styles.css', `${outDir}/styles.css`);
+          if (resolve(outDir) !== resolve('.')) {
+            copyFileSync(`${outDir}/main.js`, './main.js');
+          }
+        }
       },
     },
   ],
