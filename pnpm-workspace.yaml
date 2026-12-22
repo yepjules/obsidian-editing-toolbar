@@ -1,5 +1,8 @@
 packages:
   - "."
+# Match pnpm 12's default 24-hour release-age gate so pnpm 10.x / Dependabot
+# lockfile updates never lock a <24h package that fails local pnpm 12 installs.
+minimumReleaseAge: 1440
 allowBuilds:
   core-js: false
   esbuild: false
